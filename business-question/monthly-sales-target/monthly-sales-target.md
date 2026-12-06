@@ -51,3 +51,29 @@ Performance status should be:
 | Jamie          | ?             | ?              | ?                | ?                  |
 | Taylor         | ?             | ?              | ?                | ?                  |
 | Morgan         | ?             | ?              | ?                | ?                  |
+
+## Result
+
+```sql
+SELECT
+    r.sales_rep_name,
+    SUM(t.revenue) AS total_revenue,
+    r.monthly_target,
+    SUM(t.revenue) - r.monthly_target
+        AS revenue_variance,
+    CASE
+        WHEN SUM(t.revenue) >= r.monthly_target
+            THEN 'Met Target'
+        ELSE 'Below Target'
+    END AS performance_status
+FROM Sales_Transactions t
+JOIN Sales_Rep_Targets r
+    ON t.sales_rep_id = r.sales_rep_id
+WHERE t.transaction_date >= '2026-10-01'
+  AND t.transaction_date < '2026-11-01'
+GROUP BY
+    r.sales_rep_id,
+    r.sales_rep_name,
+    r.monthly_target
+ORDER BY total_revenue DESC;
+```
