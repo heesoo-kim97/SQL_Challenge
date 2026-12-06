@@ -27,3 +27,27 @@ You are asked to create a report showing each representative's total revenue, ta
 | 302          | Jamie          | 4500           |
 | 303          | Taylor         | 2500           |
 | 304          | Morgan         | 5000           |
+
+
+## **Your task**
+
+Write a SQL query that returns each sales representative's:
+
+- Total revenue for October 2026
+- Monthly revenue target
+- Revenue variance (actual revenue minus target)
+- Performance status
+
+Performance status should be:
+
+- `Met Target` if revenue is greater than or equal to the target
+- `Below Target` if revenue is less than the target
+
+### **Expected output**
+
+| sales_rep_name | total_revenue | monthly_target | revenue_variance | performance_status |
+| -------------- | ------------- | -------------- | ---------------- | ------------------ |
+| Alex           | ?             | ?              | ?                | ?                  |
+| Jamie          | ?             | ?              | ?                | ?                  |
+| Taylor         | ?             | ?              | ?                | ?                  |
+| Morgan         | ?             | ?              | ?                | ?                  |
