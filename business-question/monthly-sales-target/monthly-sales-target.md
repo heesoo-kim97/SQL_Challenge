@@ -77,3 +77,8 @@ GROUP BY
     r.monthly_target
 ORDER BY total_revenue DESC;
 ```
+
+## Business interpretation
+Morgan exceeded the monthly target by $500, while Alex met the target exactly. Jamie and Taylor fell short by $300 and $500, respectively.
+
+A Business Analyst could use this report to help management identify performance gaps, investigate trends, and support sales planning.
