@@ -45,4 +45,40 @@ Use the date difference between `resolution_date` and `request_date`.
 | IT Support       | ?              | ?               | ?                   |
 | Operations       | ?              | ?               | ?                   |
 
+## SQL solution
+
+```SQL
+SELECT
+    d.department_name,
+    COUNT(s.request_id) AS total_requests,
+    SUM(
+        CASE
+            WHEN s.status = 'Closed' THEN 1
+            ELSE 0
+        END
+    ) AS closed_requests,
+    AVG(
+        CASE
+            WHEN s.status = 'Closed'
+            THEN DATEDIFF(
+                s.resolution_date,
+                s.request_date
+            )
+        END
+    ) AS avg_resolution_days
+FROM Service_Requests s
+JOIN Departments d
+    ON s.department_id = d.department_id
+GROUP BY
+    d.department_id,
+    d.department_name
+ORDER BY avg_resolution_days DESC;
+```
+
+
+## **Business interpretation**
+
+IT Support has the longest average resolution time at 3.5 days. Customer Service and Operations average 2.5 days.
+
+A Business Analyst could investigate whether IT Support requests are more complex, whether staffing or workflows are creating delays, or whether the new system is routing requests correctly.
 
