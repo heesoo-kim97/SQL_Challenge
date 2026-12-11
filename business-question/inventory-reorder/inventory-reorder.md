@@ -48,3 +48,16 @@ WHERE quantity_on_hand < reorder_level
 ORDER BY units_needed DESC;
 ```
 
+**Expected results:**
+
+| Product        | Warehouse | On hand | Reorder | Needed |
+| -------------- | --------- | ------- | ------- | ------ |
+| Energy Drink A | Ontario   | 45      | 50      | 5      |
+| Energy Drink C | Riverside | 30      | 40      | 10     |
+| Energy Drink E | Ontario   | 20      | 30      | 10     |
+| Energy Drink G | Ontario   | 15      | 25      | 10     |
+
+**Business interpretation:** 
+
+Four products require replenishment. Management can use this report to prioritize purchase orders and reduce the risk of stockouts.
+
