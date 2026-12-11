@@ -61,3 +61,38 @@ Only include representatives who have resolved at least 3 tickets.
 | ------------------- | -------------- | -------------------- | ---------------- |
 | ?                   | ?              | ?                    | ?                |
 
+**Solution**
+
+```sql
+SELECT
+    r.representative_name,
+    COUNT(t.ticket_id) AS closed_tickets,
+    AVG(t.resolution_hours) AS avg_resolution_hours,
+    AVG(f.satisfaction_score) AS avg_satisfaction
+FROM Support_Tickets t
+JOIN Support_Representatives r
+    ON t.representative_id = r.representative_id
+JOIN Customer_Feedback f
+    ON t.ticket_id = f.ticket_id
+WHERE t.status = 'Closed'
+GROUP BY
+    r.representative_id,
+    r.representative_name
+HAVING COUNT(t.ticket_id) >= 3
+ORDER BY avg_satisfaction DESC;
+```
+
+**Expected results:**
+
+| Representative | Closed tickets | Avg. hours | Avg. satisfaction |
+| -------------- | -------------- | ---------- | ----------------- |
+| Alex           | 3              | 7.33       | 4.00              |
+| Taylor         | 4              | 9.50       | 3.50              |
+
+**Business interpretation:**
+
+- Alex has a faster average resolution time and higher satisfaction.
+- Taylor resolves more tickets but takes longer on average.
+- Jamie is excluded because only two tickets were closed.
+
+Management could investigate Taylor's longer resolution times and identify opportunities to improve efficiency.
