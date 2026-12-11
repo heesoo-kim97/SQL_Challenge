@@ -33,3 +33,18 @@ Return:
 | product_name | warehouse | quantity_on_hand | reorder_level | units_needed |
 | ------------ | --------- | ---------------- | ------------- | ------------ |
 | ?            | ?         | ?                | ?             | ?            |
+
+**Solution**
+
+```sql
+SELECT
+    product_name,
+    warehouse,
+    quantity_on_hand,
+    reorder_level,
+    reorder_level - quantity_on_hand AS units_needed
+FROM Inventory
+WHERE quantity_on_hand < reorder_level
+ORDER BY units_needed DESC;
+```
+
